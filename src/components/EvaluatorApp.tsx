@@ -247,7 +247,7 @@ export default function EvaluatorApp() {
       } else if (ext === "pdf") {
         const buf = await f.arrayBuffer();
         const pdfjs = await import("pdfjs-dist");
-        (pdfjs.GlobalWorkerOptions as { workerSrc: string }).workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.worker.min.mjs`;
+        (pdfjs.GlobalWorkerOptions as { workerSrc: string }).workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
         const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buf) });
         const pdf = await loadingTask.promise;
         let full = "";
